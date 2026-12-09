@@ -18,7 +18,7 @@ public class OscProcess : MonoBehaviour
     public OSCTransmitter oscTransmitter;
     public Chambre chambre;
 
-     // RÉGLAGES DE CONVERSION POUR LE POTENTIOMÈTRE (0 à 1023 -> 0.0 à 1.0).
+    // RÉGLAGES DE CONVERSION POUR LE POTENTIOMÈTRE (0 à 1023 -> 0.0 à 1.0).
     public int potInMin = 0;
     public int potInMax = 1023;
     public float potOutMin = 0.0f;
@@ -78,54 +78,108 @@ public class OscProcess : MonoBehaviour
     // RÉCEPTION DU BOUTON BLEU (/but0) : VALIDER OU CONTINUER
     void TraiterMessageBut0(OSCMessage message)
     {
-        if (chambre == null || message.Values.Count == 0) return;
-        // On déclenche l'action seulement quand le bouton est appuyé (valeur 1)
-        if (message.Values[0].IntValue == 1) chambre.AppuyerBoutonBleu();
+        // Récupérer la valeur du premier argument en tant qu'entier :
+        int valeur = message.Values[0].IntValue;
+
+        // Déboguer
+        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+
+        // Traiter la valeur (1 = bouton appuyé, 0 = relâché)
+        if (valeur == 1)
+        {
+            chambre.AppuyerBoutonBleu();
+        }
+        else
+        {
+            // Rien à faire quand le bouton est relâché
+        }
     }
 
     // RÉCEPTION DU BOUTON ORANGE (/but1) : ACTIVER OU DÉSACTIVER L'OMBRE
     void TraiterMessageBut1(OSCMessage message)
     {
-        if (chambre == null || message.Values.Count == 0) return;
-        // On déclenche l'action seulement quand le bouton est appuyé (valeur 1)
-        if (message.Values[0].IntValue == 1) chambre.AppuyerBoutonOrange();
+        // Récupérer la valeur du premier argument en tant qu'entier :
+        int valeur = message.Values[0].IntValue;
+
+        // Déboguer
+        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+
+        // Traiter la valeur (1 = bouton appuyé, 0 = relâché)
+        if (valeur == 1)
+        {
+            chambre.AppuyerBoutonOrange();
+        }
+        else
+        {
+            // Rien à faire quand le bouton est relâché
+        }
     }
 
     // RÉCEPTION DU BOUTON VERT (/but2) : SAISIR OU DÉPOSER UN OBJET
     void TraiterMessageBut2(OSCMessage message)
     {
-        if (chambre == null || message.Values.Count == 0) return;
-        // On déclenche l'action seulement quand le bouton est appuyé (valeur 1)
-        if (message.Values[0].IntValue == 1) chambre.AppuyerBoutonVert();
+        // Récupérer la valeur du premier argument en tant qu'entier :
+        int valeur = message.Values[0].IntValue;
+
+        // Déboguer
+        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+
+        // Traiter la valeur (1 = bouton appuyé, 0 = relâché)
+        if (valeur == 1)
+        {
+            chambre.AppuyerBoutonVert();
+        }
+        else
+        {
+            // Rien à faire quand le bouton est relâché
+        }
     }
 
     // RÉCEPTION DU POTENTIOMÈTRE (/pot) : ANGLE DE LA LAMPE
     void TraiterMessagePot(OSCMessage message)
     {
-        if (chambre == null || message.Values.Count == 0) return;
+        // Récupérer la valeur du premier argument en tant qu'entier :
         int valeur = message.Values[0].IntValue;
+
+        // Déboguer
+        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+
         // Conversion de la valeur brute (0 à 1023) en valeur entre 0.0 et 1.0
         float ajustee = (((float)valeur - potInMin) / (potInMax - potInMin) * (potOutMax - potOutMin) + potOutMin);
+
+        // Traiter la valeur (Destination : angle de la lampe)
         chambre.SetPosition(ajustee);
     }
 
     // RÉCEPTION DU JOYSTICK AXE X (/joystickX) : DÉPLACEMENT GAUCHE / DROITE
     void TraiterMessageJoystickX(OSCMessage message)
     {
-        if (chambre == null || message.Values.Count == 0) return;
+        // Récupérer la valeur du premier argument en tant qu'entier :
         int valeur = message.Values[0].IntValue;
+
+        // Déboguer
+        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+
         // Conversion de la valeur brute (0 à 1023) en valeur entre -1.0 et 1.0
         float ajustee = (((float)valeur - joyxInMin) / (joyxInMax - joyxInMin) * (joyxOutMax - joyxOutMin) + joyxOutMin);
+
+        // Traiter la valeur (Destination : déplacement gauche/droite)
         chambre.SetPosition2(ajustee);
     }
 
     // RÉCEPTION DU JOYSTICK AXE Y (/joystickY) : DÉPLACEMENT HAUT / BAS
     void TraiterMessageJoystickY(OSCMessage message)
     {
-        if (chambre == null || message.Values.Count == 0) return;
+        // Récupérer la valeur du premier argument en tant qu'entier :
         int valeur = message.Values[0].IntValue;
+
+        // Déboguer
+        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+
         // Conversion de la valeur brute (0 à 1023) en valeur entre -1.0 et 1.0
         float ajustee = (((float)valeur - joyyInMin) / (joyyInMax - joyyInMin) * (joyyOutMax - joyyOutMin) + joyyOutMin);
+
+        // Traiter la valeur (Destination : déplacement haut/bas)
         chambre.SetPosition3(ajustee);
     }
 }
