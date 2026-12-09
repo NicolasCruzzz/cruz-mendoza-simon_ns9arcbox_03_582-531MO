@@ -7,6 +7,7 @@
         - Adresse courriel académique : 2363567@cmontmorency.qc.ca
     - Nathan Simon
         - Adresse courriel académique : 2156790@cmontmorency.qc.ca
+- **Dépot Github :** [Consulter notre dépot](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO)
 - **Cours :** Objets interactifs
 - **Période de réalisation :** Novembre - Décembre 2026 (Session d'automne 2026)
 - **Programme d'études :** Techniques d'intégration multimédia
