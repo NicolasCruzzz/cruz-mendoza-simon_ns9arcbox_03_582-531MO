@@ -7,7 +7,9 @@
         - Adresse courriel académique : 2363567@cmontmorency.qc.ca
     - Nathan Simon
         - Adresse courriel académique : 2156790@cmontmorency.qc.ca
-- **Dépot Github :** [Consulter notre dépot](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO)
+- **Dépot Github en équipe :** [Consulter notre Github en équipe](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO)
+- **Dépôt du code Arduino :** [Consulter notre code Arduino](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO/tree/main/chambre_des_ombres_arduino))
+- **Dépot du code Unity :** [Consulter notre code Unity](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO](https://github.com/NicolasCruzzz/cruz-mendoza-simon_ns9arcbox_03_582-531MO/tree/main/chambre_des_ombres_unity))
 - **Cours :** Objets interactifs
 - **Période de réalisation :** Novembre - Décembre 2026 (Session d'automne 2026)
 - **Programme d'études :** Techniques d'intégration multimédia
